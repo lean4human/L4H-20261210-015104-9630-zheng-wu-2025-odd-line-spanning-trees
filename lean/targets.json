@@ -24,6 +24,30 @@
           "value": "该判据用原图的关联边划分和所得树的分支阶数的奇偶性，刻画线图何时存在奇生成树。"
         }
       },
+      "review": {
+        "boundary_cases": "An edgeless root fails nonempty tree existence and the positivity conjunct. An odd number of root edges fails the parity requirement. Isolates add no blocks, and degree one fails the deletion antecedent.",
+        "correspondence": {
+          "conclusion": "The target equates existence of an all-odd-degree tree spanning the line graph with existence of an endpoint partition satisfying the full criterion.",
+          "correspondence": "The same root occurs on both sides. The Lean component subtype counts precisely the components of the induced deletion graph whose support has odd cardinality.",
+          "definitions": "The line graph uses actual root edges. The split graph joins tagged quotient classes at the two endpoints of each root edge.",
+          "hypotheses": "The root is finite and simple. Positive even edge count, the split-tree property and the branch bounds belong to the right side of the equivalence.",
+          "reviewer": "site-review-YxuqC4RqnupqfVRZ93yo98exEvmLDavw6UFQ1LtkmDU",
+          "scope": "The statement characterizes line graphs, including those presented by disconnected roots or roots with isolates. The preceding connected claw-free question has its own scope.",
+          "source_statement": "The final sentence of section 5(2), page 17, asks when a line graph has an odd spanning tree. The manuscript states the endpoint-partition characterization answering it."
+        },
+        "dependencies": "The target uses Mathlib line graphs, trees and finite cardinality. The proof wrapper cites ZhengWuOddLineTree.result at the registered full TrureTuring commit 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "domains": "The root vertex type is finite. The target uses actual root edges for H, tagged incident-edge classes for T, and connected components of the deletion graph for the branch count.",
+        "evidence": {
+          "audit_sha256": "23ebc3a02045492928eb67220c012b0af97b818467a6bfbfc87efb08683eaebe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d689d6b9a6c28c9a732457bfd37b80593c0aeff405cfe51d024936af8790a28"
+        },
+        "nonvacuity": "The root path with two edges has a one-edge line graph with both degrees odd. One block per root vertex gives a split path with two singleton components after deletion of the middle vertex.",
+        "preparer": "site-publication-5150f075f069c3e75388eb3a45720ca07822c5c7",
+        "reviewer": "site-review-YxuqC4RqnupqfVRZ93yo98exEvmLDavw6UFQ1LtkmDU",
+        "source_sha256": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d",
+        "target_digest": "ff745d44ea7b12fa78292d7a2638b41438cde7b4d70b00e625bd03d871a4d227"
+      },
       "source": {
         "authors": [
           "Jingyu Zheng",
@@ -35,7 +59,7 @@
         "revision": "5150f075f069c3e75388eb3a45720ca07822c5c7",
         "sha256": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff745d44ea7b12fa78292d7a2638b41438cde7b4d70b00e625bd03d871a4d227"
     }
   }
