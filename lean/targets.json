@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015104-9630-zheng-wu-2025-odd-line-spanning-trees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be a finite undirected simple graph, and write $m=|E(F)|$. At each vertex of $F$, partition its incident edges into nonempty blocks. Tag each block with its root vertex. Form a graph $T$ whose vertices are the tagged blocks by joining, for each edge $uv$ of $F$, the block containing $uv$ at $u$ to the block containing $uv$ at $v$.\n\nProve that $L(F)$ has an odd spanning tree if and only if $m$ is positive and even and there is a choice of the partitions for which $T$ is a tree and the following holds. For every vertex $b$ of $T$ of degree at least two, the induced graph $T-b$ has at least two connected components of odd order.",
+          "title": "Zheng–Wu’s line-graph question on odd spanning trees",
+          "value": "The criterion characterizes odd spanning trees in a line graph through partitions of incident edges in the root graph and the parity of the resulting tree branches."
+        },
+        "zh": {
+          "statement": "设 $F$ 是任意有限无向简单图，记 $m=|E(F)|$。在 $F$ 的每个顶点处，将其关联边集划分为若干非空块，并给每个块标上所属的原图顶点。以这些带标签的块为顶点构造图 $T$。对于 $F$ 的每条边 $uv$，在 $u$ 处包含 $uv$ 的块与 $v$ 处包含 $uv$ 的块之间连一条边。\n\n证明 $L(F)$ 存在奇生成树，当且仅当 $m$ 是正偶数，且存在一组这样的划分，使得 $T$ 是一棵树，并且对 $T$ 的每个度至少为 $2$ 的顶点 $b$，删除 $b$ 后的诱导子图 $T-b$ 至少有两个顶点数为奇数的连通分支。",
+          "title": "Zheng–Wu 的线图奇生成树问题",
+          "value": "该判据用原图的关联边划分和所得树的分支阶数的奇偶性，刻画线图何时存在奇生成树。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jingyu Zheng",
+          "Baoyindureng Wu"
+        ],
+        "locator": "§5(2), p. 17 (PDF page 17), final sentence, “More specifically, when does a line graph have an odd spanning tree?” 第 17 页（PDF 第 17 页）§5(2) 末句，询问线图何时具有奇生成树。",
+        "path": "README.md",
+        "prior_credit": "Zheng and Wu pose the line-graph characterization question in the cited preprint. TrureTuring gives the endpoint-partition criterion and proves both implications in D5.S3.Combinatorics.Graph.Incidence.ZhengWuOddLineTree.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "revision": "5150f075f069c3e75388eb3a45720ca07822c5c7",
+        "sha256": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d"
+      },
+      "state": "preparing",
+      "target_digest": "ff745d44ea7b12fa78292d7a2638b41438cde7b4d70b00e625bd03d871a4d227"
+    }
+  }
 }
