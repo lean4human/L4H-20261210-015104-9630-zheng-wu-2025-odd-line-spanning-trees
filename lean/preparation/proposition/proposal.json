@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be a finite undirected simple graph, and write $m=|E(F)|$.",
+      "id": "finite-root",
+      "lean_fragment": "∀ (V : Type) [Finite V] (F : SimpleGraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of the line graph $L(F)$ are the edges of $F$, and two distinct edges are adjacent in $L(F)$ exactly when they share an endpoint in $F$.",
+      "id": "line-graph",
+      "lean_fragment": "∃ H : SimpleGraph F.edgeSet, H ≤ F.lineGraph ∧ H.IsTree ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An odd spanning tree is a nonempty connected acyclic spanning subgraph in which every vertex has odd degree.",
+      "id": "odd-tree",
+      "lean_fragment": "H ≤ F.lineGraph ∧ H.IsTree ∧\n      ∀ e, Odd (Nat.card (H.neighborSet e))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each vertex of $F$, partition its incident edges into nonempty blocks. Tag each block with its root vertex.",
+      "id": "local-partitions",
+      "lean_fragment": "abbrev ZhengWuIncident {V : Type*} (F : SimpleGraph V) (v : V) :=\n  {e : F.edgeSet // v ∈ e.val}\n\n/-- One partition of the incident edges at each root vertex. -/\ndef ZhengWuEndpointPartition {V : Type*} (F : SimpleGraph V) :=\n  (v : V) → Setoid (ZhengWuIncident F v)\n\n/-- A partition block tagged by its root vertex. -/\nabbrev ZhengWuEndpointPartition.Block {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) :=\n  Σ v : V, Quotient (P v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form a graph $T$ whose vertices are the tagged blocks by joining, for each edge $uv$ of $F$, the block containing $uv$ at $u$ to the block containing $uv$ at $v$.",
+      "id": "split-edges",
+      "lean_fragment": "def ZhengWuEndpointPartition.blockOf {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) (v : V) (e : ZhengWuIncident F v) : P.Block :=\n  ⟨v, Quotient.mk (P v) e⟩\n\ndef ZhengWuEndpointPartition.splitPair {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) (e : F.edgeSet) : Sym2 P.Block :=\n  e.val.pmap (fun v hv => P.blockOf v ⟨e, hv⟩) (fun _ hv => hv)\n\n/-- Join the two tagged blocks of each original edge. -/\ndef ZhengWuEndpointPartition.splitGraph {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) : SimpleGraph P.Block :=\n  SimpleGraph.fromEdgeSet (Set.range P.splitPair)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $L(F)$ has an odd spanning tree if and only if $m$ is positive and even and there is a choice of the partitions for which $T$ is a tree",
+      "id": "equivalence-and-parity",
+      "lean_fragment": "∀ e, Odd (Nat.card (H.neighborSet e))) ↔\n    (0 < Nat.card F.edgeSet ∧ Even (Nat.card F.edgeSet) ∧\n      ∃ P : ZhengWuEndpointPartition F, P.splitGraph.IsTree ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every vertex $b$ of $T$ of degree at least two, the induced graph $T-b$ has at least two connected components of odd order.",
+      "id": "odd-deletion-components",
+      "lean_fragment": "∀ b : P.Block, 2 ≤ Nat.card (P.splitGraph.neighborSet b) →\n          2 ≤ Nat.card {C : (P.splitGraph.induce {x | x ≠ b}).ConnectedComponent //\n            Odd (Nat.card C.supp)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The root graph $F$ may be disconnected and may have isolated vertices. An isolated vertex contributes the empty partition.",
+      "id": "isolated-vertices",
+      "lean_fragment": "abbrev ZhengWuEndpointPartition.Block {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) :=\n  Σ v : V, Quotient (P v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5150f075f069c3e75388eb3a45720ca07822c5c7",
+  "reading": {
+    "en": {
+      "contribution": "The criterion requires positive even root edge count and an endpoint partition that splits the root into a tree. Deleting any block of degree at least two must leave at least two odd-order components.",
+      "credit": "Jingyu Zheng and Baoyindureng Wu ask the line-graph question in arXiv:2503.17676v1, section 5(2). TrureTuring gives the criterion and proves both implications in the pinned ZhengWuOddLineTree.result declaration.",
+      "motivation": "Section 5(2) asks when a line graph has an odd spanning tree, a structural question about the edges and incidences of a finite simple root graph.",
+      "statement": "Let $F$ be a finite undirected simple graph, and write $m=|E(F)|$. At each vertex of $F$, partition its incident edges into nonempty blocks. Tag each block with its root vertex. Form a graph $T$ whose vertices are the tagged blocks by joining, for each edge $uv$ of $F$, the block containing $uv$ at $u$ to the block containing $uv$ at $v$.\n\nProve that $L(F)$ has an odd spanning tree if and only if $m$ is positive and even and there is a choice of the partitions for which $T$ is a tree and the following holds. For every vertex $b$ of $T$ of degree at least two, the induced graph $T-b$ has at least two connected components of odd order.",
+      "title": "Zheng–Wu’s line-graph question on odd spanning trees"
+    },
+    "zh": {
+      "contribution": "判据要求原图边数为正偶数，且存在一组使拆分图为树的端点划分。删除任一度至少为二的块后，所得诱导子图至少有两个奇数阶连通分支。",
+      "credit": "Jingyu Zheng 和 Baoyindureng Wu 在 arXiv:2503.17676v1 的 §5(2) 提出线图子问。端点划分判据及其双向 Lean 证明由 TrureTuring 的固定声明 ZhengWuOddLineTree.result 给出。",
+      "motivation": "论文 §5(2) 末句询问线图何时有奇生成树。这个问题可通过有限简单根图的边与端点关联来刻画。",
+      "statement": "设 $F$ 是任意有限无向简单图，记 $m=|E(F)|$。在 $F$ 的每个顶点处，将其关联边集划分为若干非空块，并给每个块标上所属的原图顶点。以这些带标签的块为顶点构造图 $T$。对于 $F$ 的每条边 $uv$，在 $u$ 处包含 $uv$ 的块与 $v$ 处包含 $uv$ 的块之间连一条边。\n\n证明 $L(F)$ 存在奇生成树，当且仅当 $m$ 是正偶数，且存在一组这样的划分，使得 $T$ 是一棵树，并且对 $T$ 的每个度至少为 $2$ 的顶点 $b$，删除 $b$ 后的诱导子图 $T-b$ 至少有两个顶点数为奇数的连通分支。",
+      "title": "Zheng–Wu 的线图奇生成树问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015104-9630-zheng-wu-2025-odd-line-spanning-trees",
+  "review_scope": {
+    "boundary_cases": "An edgeless root fails nonempty tree existence and the positivity conjunct. An odd number of root edges fails the parity requirement. Isolates add no blocks, and degree one fails the deletion antecedent.",
+    "correspondence": {
+      "conclusion": "The target equates existence of an all-odd-degree tree spanning the line graph with existence of an endpoint partition satisfying the full criterion.",
+      "correspondence": "The same root occurs on both sides. The Lean component subtype counts precisely the components of the induced deletion graph whose support has odd cardinality.",
+      "definitions": "The line graph uses actual root edges. The split graph joins tagged quotient classes at the two endpoints of each root edge.",
+      "hypotheses": "The root is finite and simple. Positive even edge count, the split-tree property and the branch bounds belong to the right side of the equivalence.",
+      "reviewer": "site-review-YxuqC4RqnupqfVRZ93yo98exEvmLDavw6UFQ1LtkmDU",
+      "scope": "The statement characterizes line graphs, including those presented by disconnected roots or roots with isolates. The preceding connected claw-free question has its own scope.",
+      "source_statement": "The final sentence of section 5(2), page 17, asks when a line graph has an odd spanning tree. The manuscript states the endpoint-partition characterization answering it."
+    },
+    "dependencies": "The target uses Mathlib line graphs, trees and finite cardinality. The proof wrapper cites ZhengWuOddLineTree.result at the registered full TrureTuring commit 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "domains": "The root vertex type is finite. The target uses actual root edges for H, tagged incident-edge classes for T, and connected components of the deletion graph for the branch count.",
+    "nonvacuity": "The root path with two edges has a one-edge line graph with both degrees odd. One block per root vertex gives a split path with two singleton components after deletion of the middle vertex.",
+    "preparer": "site-publication-5150f075f069c3e75388eb3a45720ca07822c5c7",
+    "reviewer": "site-review-YxuqC4RqnupqfVRZ93yo98exEvmLDavw6UFQ1LtkmDU",
+    "source_sha256": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d",
+    "target_digest": "ff745d44ea7b12fa78292d7a2638b41438cde7b4d70b00e625bd03d871a4d227"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jingyu Zheng",
+      "Baoyindureng Wu"
+    ],
+    "locator": "§5(2), p. 17 (PDF page 17), final sentence, “More specifically, when does a line graph have an odd spanning tree?” 第 17 页（PDF 第 17 页）§5(2) 末句，询问线图何时具有奇生成树。",
+    "path": "README.md",
+    "prior_credit": "Zheng and Wu pose the line-graph characterization question in the cited preprint. TrureTuring gives the endpoint-partition criterion and proves both implications in D5.S3.Combinatorics.Graph.Incidence.ZhengWuOddLineTree.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "revision": "5150f075f069c3e75388eb3a45720ca07822c5c7",
+    "sha256": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d"
+  },
+  "source_digest": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d",
+  "sources": {
+    "README.md": {
+      "sha256": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.LineGraph\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Data.Set.Card.Arithmetic\n\nopen scoped Sym2\n\n/-- The edges of the root graph incident to a given vertex. -/\nabbrev ZhengWuIncident {V : Type*} (F : SimpleGraph V) (v : V) :=\n  {e : F.edgeSet // v ∈ e.val}\n\n/-- One partition of the incident edges at each root vertex. -/\ndef ZhengWuEndpointPartition {V : Type*} (F : SimpleGraph V) :=\n  (v : V) → Setoid (ZhengWuIncident F v)\n\n/-- A partition block tagged by its root vertex. -/\nabbrev ZhengWuEndpointPartition.Block {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) :=\n  Σ v : V, Quotient (P v)\n\ndef ZhengWuEndpointPartition.blockOf {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) (v : V) (e : ZhengWuIncident F v) : P.Block :=\n  ⟨v, Quotient.mk (P v) e⟩\n\ndef ZhengWuEndpointPartition.splitPair {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) (e : F.edgeSet) : Sym2 P.Block :=\n  e.val.pmap (fun v hv => P.blockOf v ⟨e, hv⟩) (fun _ hv => hv)\n\n/-- Join the two tagged blocks of each original edge. -/\ndef ZhengWuEndpointPartition.splitGraph {V : Type*} {F : SimpleGraph V}\n    (P : ZhengWuEndpointPartition F) : SimpleGraph P.Block :=\n  SimpleGraph.fromEdgeSet (Set.range P.splitPair)\n\n/-- The odd spanning tree criterion for line graphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V] (F : SimpleGraph V),\n    (∃ H : SimpleGraph F.edgeSet, H ≤ F.lineGraph ∧ H.IsTree ∧\n      ∀ e, Odd (Nat.card (H.neighborSet e))) ↔\n    (0 < Nat.card F.edgeSet ∧ Even (Nat.card F.edgeSet) ∧\n      ∃ P : ZhengWuEndpointPartition F, P.splitGraph.IsTree ∧\n        ∀ b : P.Block, 2 ≤ Nat.card (P.splitGraph.neighborSet b) →\n          2 ≤ Nat.card {C : (P.splitGraph.induce {x | x ≠ b}).ConnectedComponent //\n            Odd (Nat.card C.supp)})\n",
+    "state": "preparing",
+    "target_digest": "ff745d44ea7b12fa78292d7a2638b41438cde7b4d70b00e625bd03d871a4d227"
+  },
+  "target_id": "proposition"
+}
