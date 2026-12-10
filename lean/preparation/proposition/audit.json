@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantified types allow zero vertices as well as isolated vertices and disconnected roots.",
+      "clause": "finite-root",
+      "conclusion": "The two propositions compared by the equivalence use the very same root graph F.",
+      "definitions": "The symmetry and irreflexivity of SimpleGraph encode an undirected graph with no loops.",
+      "dependencies": "Mathlib SimpleGraph provides the root and its finite edge subtype under the Finite assumption.",
+      "hypotheses": "Finiteness of the root vertex type implements the finite simple graph convention in section 1.",
+      "nonvacuity": "A three-vertex path is an instance of the domain and its line graph is a single edge.",
+      "quantifiers": "The outer quantifier covers each finite vertex type and each simple graph carried by that type.",
+      "scope_and_credit": "Section 1 fixes the finite simple domain. TrureTuring keeps that domain when treating the line-graph question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A root isolate supplies no line-graph vertices. Edges in distinct root components have no line-graph adjacency across them.",
+      "clause": "line-graph",
+      "conclusion": "H spans the full line-graph vertex type and uses only its edges.",
+      "definitions": "F.lineGraph has the root edge subtype as vertices and joins distinct edges sharing a root endpoint.",
+      "dependencies": "The imported Mathlib line-graph definition supplies the common-endpoint adjacency rule.",
+      "hypotheses": "The relation H ≤ F.lineGraph requires every edge of the chosen H to be an adjacency of that line graph.",
+      "nonvacuity": "The two edges of a three-vertex path share their middle endpoint and so make an adjacent pair in the line graph.",
+      "quantifiers": "Every vertex of L(F) is an actual root edge. The adjacency rule applies to each pair of these edge labels.",
+      "scope_and_credit": "The final sentence of section 5(2) names the line graph. This definition identifies the graph in that subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty line graph has no tree. A single line-graph vertex has degree zero in every spanning subgraph.",
+      "clause": "odd-tree",
+      "conclusion": "The predicate Odd applies to the degree of every vertex of this one tree.",
+      "definitions": "The common vertex subtype makes H spanning. IsTree imposes nonempty connectivity and acyclicity.",
+      "dependencies": "Mathlib provides IsTree and neighborSet. Nat.card gives each finite neighbor-set cardinality.",
+      "hypotheses": "The proposed tree is contained in the line graph, and its neighbor sets are finite.",
+      "nonvacuity": "For a two-edge root path the single line-graph edge yields degree one at both vertices.",
+      "quantifiers": "There must be one spanning graph H with odd degree at every vertex e of the line graph.",
+      "scope_and_credit": "Section 1, page 2 defines odd spanning trees using odd degrees, and section 5(2) asks when line graphs have one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an isolate the incident-edge subtype is empty, so its unique empty partition yields no blocks.",
+      "clause": "local-partitions",
+      "conclusion": "These tagged classes make up the entire vertex type of the split graph.",
+      "definitions": "The quotient elements represent nonempty equivalence classes. The dependent pair tags each class by its root vertex.",
+      "dependencies": "Setoid and Quotient supply the local classes, and the dependent sum preserves the root tag.",
+      "hypotheses": "Membership of the vertex in the unordered endpoints selects exactly the incident edges to be partitioned.",
+      "nonvacuity": "At a vertex incident to two edges one can group the two edges or put each into a singleton class.",
+      "quantifiers": "One partition family P supplies a separate equivalence relation for the incident edges at every root vertex.",
+      "scope_and_credit": "The incidence partition is part of the TrureTuring criterion for the Zheng–Wu line-graph subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless root has no split edges or inhabited blocks. Isolates never add split vertices.",
+      "clause": "split-edges",
+      "conclusion": "The split graph joins precisely the two blocks that contain each root edge at its respective endpoints.",
+      "definitions": "blockOf gives the endpoint tag and quotient class. The image of splitPair forms the edges of T.",
+      "dependencies": "Sym2.pmap transports unordered endpoints to blocks, and SimpleGraph.fromEdgeSet uses their image.",
+      "hypotheses": "The endpoint tags differ because the root is simple. The two tags also determine the root edge uniquely.",
+      "nonvacuity": "Grouping all incident edges at each vertex of a two-edge path reproduces the path as a split graph.",
+      "quantifiers": "Each root edge contributes one pair of blocks, one chosen at each endpoint of that edge.",
+      "scope_and_credit": "The split graph is the construction recorded in TrureTuring for this structural characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero m tree nonemptiness fails. At odd m the parity of the number of odd-degree vertices excludes the left side.",
+      "clause": "equivalence-and-parity",
+      "conclusion": "The iff requires necessity of the split-tree criterion and sufficiency for the odd spanning tree.",
+      "definitions": "The variable m denotes the cardinality of the actual root edge set in both arithmetic conjuncts.",
+      "dependencies": "Nat.card measures edge count, and IsTree applies to the same split graph that is used for the component counts.",
+      "hypotheses": "Positive even size is required on the right. One partition must give both the tree and all the branch bounds.",
+      "nonvacuity": "A two-edge root path has positive even size and gives an admissible split path with one block per vertex.",
+      "quantifiers": "For each fixed root F there is a separate existential witness on each side, H on the left and P on the right.",
+      "scope_and_credit": "The paper asks when the tree exists. The positive even count and split-tree criterion come from the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a leaf the antecedent fails. The criterion tests every split vertex of degree at least two.",
+      "clause": "odd-deletion-components",
+      "conclusion": "At least two distinct deletion components have odd support cardinality, which is their order.",
+      "definitions": "The induced graph has exactly the vertices other than b. The component support gives the vertex set of the component.",
+      "dependencies": "Mathlib induce and ConnectedComponent give the deletion graph and its components, while Nat.card counts their support and subtype.",
+      "hypotheses": "The antecedent requires the split degree of b before deletion to be at least two.",
+      "nonvacuity": "Deleting the middle vertex of the two-edge split path leaves two components each of order one.",
+      "quantifiers": "The universal quantifier over b ranges over all tagged blocks of the single partition witness P.",
+      "scope_and_credit": "The branch bound and degree threshold are part of the registered TrureTuring answer to the paper’s line-graph subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If all vertices are isolated then m is zero. If two root components contain edges then the line graph is disconnected.",
+      "clause": "isolated-vertices",
+      "conclusion": "Adding isolated root vertices contributes zero line-graph vertices and zero split blocks.",
+      "definitions": "A quotient of the empty incident-edge subtype has zero classes for that root tag.",
+      "dependencies": "The incident-edge subtype, its quotient and the dependent sum govern the behavior at an isolate.",
+      "hypotheses": "The finite root type places no connectivity condition on the chosen graph.",
+      "nonvacuity": "A two-edge path together with an isolate gives the same line-graph tree and split witness as the path alone.",
+      "quantifiers": "The root quantifier includes disconnected graphs. A setoid is supplied for each root vertex, including every isolate.",
+      "scope_and_credit": "The finite simple graph convention and the fixed result retain roots with isolates and disconnected roots.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d689d6b9a6c28c9a732457bfd37b80593c0aeff405cfe51d024936af8790a28",
+  "repository": "lean4human/L4H-20261210-015104-9630-zheng-wu-2025-odd-line-spanning-trees",
+  "reviewer_operation": "site-review-YxuqC4RqnupqfVRZ93yo98exEvmLDavw6UFQ1LtkmDU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper sets the finite simple graph convention on page 1 and defines an odd spanning tree on page 2. The final sentence of section 5(2) on page 17 asks for a characterization of the line graphs with an odd spanning tree. The frozen equivalence answers that full subquestion on every finite simple root. Its left side includes spanning, nonempty tree structure and all odd degrees. Its right side includes positive even edge count, a family of tagged endpoint partitions making a split tree, and at least two odd-order components after deleting any split vertex of degree at least two. The preceding connected claw-free question and the other questions in section 5 have separate scopes. The criterion and both implications are credited to the fixed TrureTuring result.",
+  "source_digest": "a907621d11078097f7116b66d781d90b8da66357b75111298972a0fd8681564d",
+  "target_id": "proposition"
+}
